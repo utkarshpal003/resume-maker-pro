@@ -1,59 +1,130 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Resume Maker Pro</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Resume - Resume Maker Pro</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<div class="container">
-    <h1>Resume Maker Pro</h1>
-    <p>Create Your Professional Resume</p>
+<header class="form-header">
+    <a href="{{ url_for('home') }}" class="back-link">← Home</a>
+    <h1>Create Your Resume</h1>
+    <p>Fill in your information below.</p>
+</header>
 
-    <form action="/generate" method="POST" enctype="multipart/form-data">
+<main class="form-container">
 
-        <h2>Personal Details</h2>
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
 
-        <label>Full Name</label>
-        <input type="text" name="name" required>
+    <form action="{{ url_for('generate') }}" method="POST" enctype="multipart/form-data">
 
-        <label>Email</label>
-        <input type="email" name="email" required>
+        <input type="hidden" name="template" value="classic">
 
-        <label>Mobile Number</label>
-        <input type="tel" name="mobile" required>
+        <div class="form-section">
+            <h2>1. Personal Information</h2>
 
-        <label>Profile Photo</label>
-        <input type="file" name="photo" accept="image/*">
+            <div class="form-grid">
+                <div class="field">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                </div>
 
-        <h2>About Me</h2>
-        <textarea name="about" placeholder="Write about yourself"></textarea>
+                <div class="field">
+                    <label>Father's Name</label>
+                    <input type="text" name="father_name" placeholder="Enter father's name">
+                </div>
 
-        <h2>Career Objective</h2>
-        <textarea name="objective" placeholder="Your career goal"></textarea>
+                <div class="field">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob">
+                </div>
 
-        <h2>Education</h2>
-        <textarea name="education" placeholder="Your qualifications" required></textarea>
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="example@gmail.com">
+                </div>
 
-        <h2>Professional Skills</h2>
-        <textarea name="skills" placeholder="Python, Excel, HTML, CSS"></textarea>
+                <div class="field">
+                    <label>Mobile Number</label>
+                    <input type="tel" name="mobile" placeholder="Enter mobile number">
+                </div>
 
-        <h2>Work Experience</h2>
-        <textarea name="experience" placeholder="Your work experience"></textarea>
+                <div class="field">
+                    <label>Upload Photo</label>
+                    <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp">
+                    <small>Maximum photo size: 3 MB</small>
+                </div>
+            </div>
+        </div>
 
-        <h2>Address</h2>
+        <div class="form-section">
+            <h2>2. About Me</h2>
+            <textarea name="about" rows="4" placeholder="Write something about yourself..."></textarea>
+        </div>
 
-        <label>Local Address</label>
-        <textarea name="local_address"></textarea>
+        <div class="form-section">
+            <h2>3. Career Objective</h2>
+            <textarea name="objective" rows="4" placeholder="Write your career objective..."></textarea>
+        </div>
 
-        <label>Permanent Address</label>
-        <textarea name="permanent_address"></textarea>
+        <div class="form-section">
+            <h2>4. Education</h2>
+            <textarea name="education" rows="5" placeholder="Enter your education details..."></textarea>
+        </div>
 
-        <button type="submit">Generate My Resume</button>
+        <div class="form-section">
+            <h2>5. Skills</h2>
+            <textarea name="skills" rows="4" placeholder="Example: MS Word, Excel, Python, Communication..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <h2>6. Work Experience</h2>
+            <textarea name="experience" rows="5" placeholder="Enter your work experience or fresher details..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <h2>7. Projects</h2>
+            <textarea name="projects" rows="4" placeholder="Enter your projects..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <h2>8. Certifications</h2>
+            <textarea name="certifications" rows="3" placeholder="Enter your certificates..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <h2>9. Achievements</h2>
+            <textarea name="achievements" rows="3" placeholder="Enter your achievements..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <h2>10. Hobbies</h2>
+            <textarea name="hobbies" rows="3" placeholder="Enter your hobbies..."></textarea>
+        </div>
+
+        <div class="form-section">
+            <h2>11. Address</h2>
+
+            <div class="field">
+                <label>Local Address</label>
+                <textarea name="local_address" rows="3" placeholder="Enter local address..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Permanent Address</label>
+                <textarea name="permanent_address" rows="3" placeholder="Enter permanent address..."></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Generate My Resume →</button>
 
     </form>
-</div>
+</main>
 
 </body>
 </html>

@@ -1,69 +1,131 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Professional Resume</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.name }} - Resume</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="resume-page">
 
-<div class="resume">
+<div class="resume-actions no-print">
+    <button onclick="window.print()" class="submit-btn">Print / Save as PDF</button>
+    <a href="{{ url_for('create_resume') }}" class="secondary-btn">Create New Resume</a>
+    <a href="{{ url_for('home') }}" class="back-link">Home</a>
+</div>
 
-    <div class="header">
+<div class="resume-paper">
+
+    <div class="resume-header">
+
         {% if photo_url %}
-        <img class="profile" src="{{ url_for('static', filename=photo_url) }}">
+        <img src="{{ url_for('static', filename=photo_url) }}" class="resume-photo" alt="Profile Photo">
         {% endif %}
 
-        <h1>{{ data.name }}</h1>
-        <p>Email: {{ data.email }}</p>
-        <p>Mobile: {{ data.mobile }}</p>
+        <div class="resume-heading">
+            <h1>{{ data.name }}</h1>
+
+            {% if data.email %}
+            <p>{{ data.email }}</p>
+            {% endif %}
+
+            {% if data.mobile %}
+            <p>{{ data.mobile }}</p>
+            {% endif %}
+        </div>
     </div>
 
-    <hr>
+    {% if data.father_name or data.dob %}
+    <section class="resume-section">
+        <h2>PERSONAL INFORMATION</h2>
 
-    <h2>About Me</h2>
-    <p>{{ data.about or "Not provided" }}</p>
+        {% if data.father_name %}
+        <p><strong>Father's Name:</strong> {{ data.father_name }}</p>
+        {% endif %}
 
-    <h2>Career Objective</h2>
-    <p>{{ data.objective or "Not provided" }}</p>
+        {% if data.dob %}
+        <p><strong>Date of Birth:</strong> {{ data.dob }}</p>
+        {% endif %}
+    </section>
+    {% endif %}
 
-    <h2>Education</h2>
-    <p>{{ data.education or "Not provided" }}</p>
+    {% if data.about %}
+    <section class="resume-section">
+        <h2>ABOUT ME</h2>
+        <p>{{ data.about }}</p>
+    </section>
+    {% endif %}
 
-    <h2>Professional Skills</h2>
-    <p>{{ data.skills or "Not provided" }}</p>
+    {% if data.objective %}
+    <section class="resume-section">
+        <h2>CAREER OBJECTIVE</h2>
+        <p>{{ data.objective }}</p>
+    </section>
+    {% endif %}
 
-    <h2>Work Experience</h2>
-    <p>{{ data.experience or "Not provided" }}</p>
+    {% if data.education %}
+    <section class="resume-section">
+        <h2>EDUCATION</h2>
+        <p class="multiline">{{ data.education }}</p>
+    </section>
+    {% endif %}
 
-    <div class="resume-section">
-    <h2>Projects</h2>
-    <p>{{ data.projects or "Not provided" }}</p>
-    </div>
+    {% if data.skills %}
+    <section class="resume-section">
+        <h2>SKILLS</h2>
+        <p class="multiline">{{ data.skills }}</p>
+    </section>
+    {% endif %}
 
-    div class="resume-section">
-    <h2>Certifications</h2>
-    <p>{{ data.certifications or "Not provided" }}</p>
-    div>
+    {% if data.experience %}
+    <section class="resume-section">
+        <h2>WORK EXPERIENCE</h2>
+        <p class="multiline">{{ data.experience }}</p>
+    </section>
+    {% endif %}
 
-    <div class="resume-section">
-    <h2>Achievements</h2>
-    <p>{{ data.achievements or "Not provided" }}</p>
-    </div>
+    {% if data.projects %}
+    <section class="resume-section">
+        <h2>PROJECTS</h2>
+        <p class="multiline">{{ data.projects }}</p>
+    </section>
+    {% endif %}
 
-    <div class="resume-section">
-    <h2>Hobbies & Interests</h2>
-    <p>{{ data.hobbies or "Not provided" }}</p>
-    </div>
+    {% if data.certifications %}
+    <section class="resume-section">
+        <h2>CERTIFICATIONS</h2>
+        <p class="multiline">{{ data.certifications }}</p>
+    </section>
+    {% endif %}
 
+    {% if data.achievements %}
+    <section class="resume-section">
+        <h2>ACHIEVEMENTS</h2>
+        <p class="multiline">{{ data.achievements }}</p>
+    </section>
+    {% endif %}
 
-    <h2>Address</h2>
-    <p>Local Address: {{ data.local_address or "Not provided" }}</p>
-    <p>Permanent Address: {{ data.permanent_address or "Not provided" }}</p>
+    {% if data.hobbies %}
+    <section class="resume-section">
+        <h2>HOBBIES</h2>
+        <p class="multiline">{{ data.hobbies }}</p>
+    </section>
+    {% endif %}
 
-    <button onclick="window.print()">Download / Save as PDF</button>
+    {% if data.local_address or data.permanent_address %}
+    <section class="resume-section">
+        <h2>ADDRESS</h2>
 
-    <button onclick="window.location.href='/'">Create New Resume</button>
+        {% if data.local_address %}
+        <p><strong>Local Address:</strong> {{ data.local_address }}</p>
+        {% endif %}
+
+        {% if data.permanent_address %}
+        <p><strong>Permanent Address:</strong> {{ data.permanent_address }}</p>
+        {% endif %}
+    </section>
+    {% endif %}
 
 </div>
 

@@ -4,62 +4,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Resume Maker Pro</title>
-
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <title>Resume Maker Pro - Create Your Professional Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
 <nav class="navbar">
-    <div class="logo">Resume Maker Pro</div>
+    <div class="logo">Resume<span>Maker Pro</span></div>
 
-    <div>
-        <a href="/">Home</a>
-        <a href="/create">Create Resume</a>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
     </div>
+
+    <a href="{{ url_for('create_resume') }}" class="nav-btn">Create Resume</a>
 </nav>
 
-<section class="hero">
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">YOUR CAREER STARTS HERE</span>
 
-    <h1>Create Your <span>Professional Resume</span></h1>
+        <h1>Create Your Professional Resume in <span>Minutes</span></h1>
 
-    <p>
-        Build a beautiful professional resume
-        in just a few minutes.
+        <p>
+            Build a beautiful, professional resume easily.
+            Enter your details, choose your design and download your resume.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('create_resume') }}" class="primary-btn">
+                Create My Resume →
+            </a>
+            <a href="#features" class="secondary-btn">Explore Features</a>
+        </div>
+
+        <div class="hero-info">
+            <span>✓ Easy to Use</span>
+            <span>✓ Professional Design</span>
+            <span>✓ Print / Save as PDF</span>
+        </div>
+    </div>
+
+    <div class="hero-preview">
+        <div class="preview-paper">
+            <div class="preview-top">
+                <div class="preview-avatar">👤</div>
+                <div>
+                    <h2>YOUR NAME</h2>
+                    <p>Professional Candidate</p>
+                </div>
+            </div>
+
+            <hr>
+            <h3>ABOUT ME</h3>
+            <div class="preview-line"></div>
+            <div class="preview-line short"></div>
+
+            <h3>EDUCATION</h3>
+            <div class="preview-line"></div>
+            <div class="preview-line short"></div>
+
+            <h3>SKILLS</h3>
+            <div class="preview-skills">
+                <span>Communication</span>
+                <span>Computer</span>
+                <span>Teamwork</span>
+            </div>
+
+            <h3>EXPERIENCE</h3>
+            <div class="preview-line"></div>
+            <div class="preview-line short"></div>
+        </div>
+    </div>
+</section>
+
+<section class="features section" id="features">
+    <div class="section-heading">
+        <span>OUR FEATURES</span>
+        <h2>Everything You Need</h2>
+        <p>Create a professional resume without any complicated process.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Easy Resume Builder</h3>
+            <p>Fill in your details and generate your resume quickly.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Professional Templates</h3>
+            <p>Choose from different resume designs as they become available.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Print / Save as PDF</h3>
+            <p>Print your resume or save it as a PDF using your browser.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>Use the resume maker on mobile, tablet or computer.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pricing section" id="pricing">
+    <div class="section-heading">
+        <span>OUR PLANS</span>
+        <h2>Choose Your Plan</h2>
+        <p>Start with the free resume builder.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+        <div class="price-card">
+            <h3>Free</h3>
+            <div class="price">₹0 <small>/ forever</small></div>
+            <p>For getting started</p>
+            <ul>
+                <li>✓ Basic Resume Template</li>
+                <li>✓ Personal Details</li>
+                <li>✓ Education & Skills</li>
+                <li>✓ Print / Save as PDF</li>
+            </ul>
+            <a href="{{ url_for('create_resume') }}" class="price-btn">
+                Start Free
+            </a>
+        </div>
+
+        <div class="price-card popular">
+            <span class="popular-tag">COMING SOON</span>
+            <h3>Premium</h3>
+            <div class="price">₹49 <small>/ proposed price</small></div>
+            <p>For professional designs</p>
+            <ul>
+                <li>✓ Premium Templates</li>
+                <li>✓ Modern Designs</li>
+                <li>✓ Professional Layouts</li>
+                <li>✓ PDF Download</li>
+            </ul>
+            <button class="price-btn locked" disabled>Coming Soon</button>
+        </div>
+
+        <div class="price-card">
+            <span class="popular-tag">COMING SOON</span>
+            <h3>Pro</h3>
+            <div class="price">₹99 <small>/ proposed price</small></div>
+            <p>For advanced users</p>
+            <ul>
+                <li>✓ All Premium Features</li>
+                <li>✓ Advanced Templates</li>
+                <li>✓ More Design Options</li>
+                <li>✓ Future Pro Features</li>
+            </ul>
+            <button class="price-btn locked" disabled>Coming Soon</button>
+        </div>
+
+    </div>
+    <p class="pricing-note">
+        Premium and Pro plans are not available for purchase yet. Prices are proposed only.
     </p>
-
-    <a href="/create" class="btn">
-        Create Your Resume →
-    </a>
-
 </section>
 
-<section class="features">
-
-    <h2>Why Choose Resume Maker Pro?</h2>
-
-    <div class="feature-box">
-        <h3>Easy to Use</h3>
-        <p>Create your resume with simple steps.</p>
+<section class="steps section">
+    <div class="section-heading">
+        <span>HOW IT WORKS</span>
+        <h2>Make Your Resume in 3 Steps</h2>
     </div>
 
-    <div class="feature-box">
-        <h3>Professional Design</h3>
-        <p>Make an attractive professional resume.</p>
-    </div>
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Enter Your Details</h3>
+            <p>Add your personal details, education and skills.</p>
+        </div>
 
-    <div class="feature-box">
-        <h3>PDF Download</h3>
-        <p>Save your resume as a PDF document.</p>
-    </div>
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Generate Resume</h3>
+            <p>Create your professional resume with one click.</p>
+        </div>
 
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Print or Save</h3>
+            <p>Print your resume or save it as a PDF.</p>
+        </div>
+    </div>
 </section>
 
-<footer>
-    © 2026 Resume Maker Pro | All Rights Reserved
+<section class="about-section section" id="about">
+    <div class="section-heading">
+        <span>ABOUT US</span>
+        <h2>About Resume Maker Pro</h2>
+        <p>
+            Resume Maker Pro helps users create simple and professional resumes
+            without needing advanced design skills. Our goal is to make resume
+            creation easy and accessible.
+        </p>
+    </div>
+
+    <div class="about-button">
+        <a href="{{ url_for('create_resume') }}" class="primary-btn">
+            Create Your Resume →
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="logo">Resume<span>Maker Pro</span></div>
+    <p>Build your future with a professional resume.</p>
+    <p class="copyright">© 2026 Resume Maker Pro. All Rights Reserved.</p>
 </footer>
 
 </body>
