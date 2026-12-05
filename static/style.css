@@ -1,0 +1,165 @@
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #eef2f7;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #0001;
+}
+
+h1 {
+    color: #2563eb;
+    text-align: center;
+}
+
+h2 {
+    color: #2563eb;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    margin-top: 20px;
+    margin-right: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.resume {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    min-height: 900px;
+    box-shadow: 0 4px 20px #0001;
+}
+
+.resume h1 {
+    text-align: left;
+}
+
+.profile {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    float: right;
+}
+
+.resume p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .resume {
+        box-shadow: none;
+        width: auto;
+        padding: 20px;
+    }
+
+    button {
+        display: none;
+    }
+}
+
+/* Multi Page Resume */
+
+.resume {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: 20mm;
+    background: white;
+    box-sizing: border-box;
+}
+
+.resume-section {
+    margin-bottom: 25px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.resume-section h2 {
+    color: #2563eb;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 8px;
+}
+
+.resume p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .resume {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .resume-section {
+        break-inside: avoid;
+    }
+
+    button {
+        display: none !important;
+    }
+}

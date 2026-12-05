@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Professional Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="resume">
+
+    <div class="header">
+        {% if photo_url %}
+        <img class="profile" src="{{ url_for('static', filename=photo_url) }}">
+        {% endif %}
+
+        <h1>{{ data.name }}</h1>
+        <p>Email: {{ data.email }}</p>
+        <p>Mobile: {{ data.mobile }}</p>
+    </div>
+
+    <hr>
+
+    <h2>About Me</h2>
+    <p>{{ data.about or "Not provided" }}</p>
+
+    <h2>Career Objective</h2>
+    <p>{{ data.objective or "Not provided" }}</p>
+
+    <h2>Education</h2>
+    <p>{{ data.education or "Not provided" }}</p>
+
+    <h2>Professional Skills</h2>
+    <p>{{ data.skills or "Not provided" }}</p>
+
+    <h2>Work Experience</h2>
+    <p>{{ data.experience or "Not provided" }}</p>
+
+    <div class="resume-section">
+    <h2>Projects</h2>
+    <p>{{ data.projects or "Not provided" }}</p>
+    </div>
+
+    div class="resume-section">
+    <h2>Certifications</h2>
+    <p>{{ data.certifications or "Not provided" }}</p>
+    div>
+
+    <div class="resume-section">
+    <h2>Achievements</h2>
+    <p>{{ data.achievements or "Not provided" }}</p>
+    </div>
+
+    <div class="resume-section">
+    <h2>Hobbies & Interests</h2>
+    <p>{{ data.hobbies or "Not provided" }}</p>
+    </div>
+
+
+    <h2>Address</h2>
+    <p>Local Address: {{ data.local_address or "Not provided" }}</p>
+    <p>Permanent Address: {{ data.permanent_address or "Not provided" }}</p>
+
+    <button onclick="window.print()">Download / Save as PDF</button>
+
+    <button onclick="window.location.href='/'">Create New Resume</button>
+
+</div>
+
+</body>
+</html>
